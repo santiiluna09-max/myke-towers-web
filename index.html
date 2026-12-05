@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>myke towers</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Myke Towers | Young Kingz</title>
+    <!-- Fuentes de Google Fonts para un estilo urbano y moderno -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- VARIABLES DE COLOR Y ESTILO --- */
+        :root {
+            --bg-dark: #0a0a0c;
+            --bg-card: #141418;
+            --accent: #f5b041; /* Dorado / Ámbar estilo Young Kingz */
+            --accent-hover: #d49022;
+            --text-main: #ffffff;
+            --text-muted: #a0a0ab;
+        }
+
+        /* --- RESET BÁSICO --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, .logo {
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        /* --- NAVEGACIÓN --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 12, 0.85);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        /* --- SECCIÓN HERO (PORTADA) --- */
+        .hero {
+            height: 100vh;
+            /* Reemplazá la URL de abajo por una foto real de Myke Towers */
+            background: linear-gradient(to bottom, rgba(10,10,12,0.4), var(--bg-dark)), 
+                        url(https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRHu882JJOskilJzBJL9t7Q0uW0xi7zImbh0redVbMkxw&s=10) center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(3.5rem, 8vw, 6.5rem);
+            line-height: 1;
+            margin-bottom: 15px;
+            text-shadow: 0 10px 30px rgba(0,0,0,0.8);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: #000;
+            padding: 15px 35px;
+            font-weight: 700;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: 4px;
+            letter-spacing: 1px;
+            transition: transform 0.3s, background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-3px);
+        }
+
+        /* --- SECCIONES GENERALES --- */
+        section {
+            padding: 100px 8%;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            text-align: center;
+        }
+
+        .section-title span {
+            color: var(--accent);
+        }
+
+        /* --- BIOGRAFÍA --- */
+        .bio-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .bio-img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .bio-text h3 {
+            font-size: 1.8rem;
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+
+        .bio-text p {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        /* --- DISCOGRAFÍA --- */
+        .albums-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+
+        .album-card {
+            background-color: var(--bg-card);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .album-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+        }
+
+        .album-cover {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            background-color: #222;
+        }
+
+        .album-info {
+            padding: 20px;
+        }
+
+        .album-year {
+            font-size: 0.8rem;
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .album-info h3 {
+            font-size: 1.4rem;
+            margin: 5px 0 10px;
+        }
+
+        .album-info p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+        }
+
+        .listen-link {
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 2px;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #050507;
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .socials {
+            margin-bottom: 20px;
+        }
+
+        .socials a {
+            color: var(--text-main);
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: color 0.3s;
+        }
+
+        .socials a:hover {
+            color: var(--accent);
+        }
+
+        /* --- RESPONSIVE (CELULARES) --- */
+        @media (max-width: 768px) {
+            nav ul {
+                display: none; /* Oculta menú en móvil para mantenerlo simple */
+            }
+            .bio-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* --- ESTILOS PARA EL MODAL DE CANCIONES --- */
+.album-card {
+    cursor: pointer; /* Muestra la manito al pasar el mouse */
+}
+
+.modal {
+    display: none; /* Oculto por defecto */
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(5px);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-content {
+    background-color: var(--bg-card);
+    border: 1px solid var(--accent);
+    border-radius: 12px;
+    max-width: 500px;
+    width: 100%;
+    max-height: 80vh;
+    overflow-y: auto;
+    padding: 30px;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.9);
+    animation: aparecer 0.3s ease;
+}
+
+@keyframes aparecer {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    color: var(--text-muted);
+    font-size: 2rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.close-btn:hover {
+    color: var(--accent);
+}
+
+.modal-header {
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding-bottom: 15px;
+}
+
+.modal-header h3 {
+    font-size: 1.8rem;
+    color: var(--accent);
+}
+
+.tracklist {
+    list-style: none;
+    counter-reset: track-counter;
+}
+
+.tracklist li {
+    counter-increment: track-counter;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    display: flex;
+    align-items: center;
+    font-size: 0.95rem;
+}
+
+.tracklist li::before {
+    content: counter(track-counter, decimal-leading-zero);
+    color: var(--accent);
+    font-weight: 700;
+    margin-right: 15px;
+    font-family: 'Oswald', sans-serif;
+}
+
+/* --- LÍNEA DE TIEMPO (TIMELINE) --- */
+.timeline {
+    position: relative;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+/* Línea vertical central dorada */
+.timeline::after {
+    content: '';
+    position: absolute;
+    width: 3px;
+    background: linear-gradient(to bottom, transparent, var(--accent), transparent);
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    margin-left: -1.5px;
+}
+
+.timeline-item {
+    padding: 15px 40px;
+    position: relative;
+    width: 50%;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s ease-out;
+}
+
+/* Clase que activa JavaScript al hacer scroll */
+.timeline-item.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Ubicación izquierda y derecha */
+.timeline-item.left {
+    left: 0;
+    text-align: right;
+}
+
+.timeline-item.right {
+    left: 50%;
+    text-align: left;
+}
+
+/* Puntos brillantes sobre la línea */
+.timeline-item::after {
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    right: -8px;
+    background-color: var(--bg-dark);
+    border: 3px solid var(--accent);
+    top: 25px;
+    border-radius: 50%;
+    z-index: 1;
+    box-shadow: 0 0 12px var(--accent);
+}
+
+.timeline-item.right::after {
+    left: -8px;
+}
+
+/* Tarjeta de cada hito */
+.timeline-content {
+    padding: 25px;
+    background-color: var(--bg-card);
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: border-color 0.3s, transform 0.3s;
+}
+
+.timeline-content:hover {
+    border-color: var(--accent);
+    transform: translateY(-5px);
+}
+
+.timeline-date {
+    display: inline-block;
+    background-color: rgba(245, 176, 65, 0.15);
+    color: var(--accent);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.timeline-content h3 {
+    font-size: 1.4rem;
+    margin-bottom: 8px;
+    color: var(--text-main);
+}
+
+.timeline-content p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+/* Adaptación para celulares */
+@media (max-width: 768px) {
+    .timeline::after {
+        left: 20px;
+    }
+    .timeline-item {
+        width: 100%;
+        padding-left: 50px;
+        padding-right: 15px;
+        text-align: left !important;
+    }
+    .timeline-item.right {
+        left: 0;
+    }
+    .timeline-item.left::after, 
+    .timeline-item.right::after {
+        left: 12px;
+    }
+}
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">MYKE <span>TOWERS</span></a>
+        <nav>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#biografia">Biografía</a></li>
+                <li><a href="#trayectoria">Trayectoria</a></li>
+                <li><a href="#discografia">Discografía</a></li>
+                <li><a href="#redes">Redes</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="inicio" class="hero">
+        <h1>YOUNG KINGZ</h1>
+        <p>De Puerto Rico para el mundo. Explorá la trayectoria, los álbumes y los éxitos globales de Myke Towers.</p>
+        <a href="#discografia" class="btn">Escuchar Música</a>
+    </section>
+
+    <section id="biografia">
+        <h2 class="section-title">Sobre <span>El Artista</span></h2>
+        <div class="bio-container">
+
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ04lq-A3nC5SagKRYtDc5GRF-3bdvIxc-aM19SDvgNBw&s=10" alt="Myke Towers" class="bio-img">
+            <div class="bio-text">
+                <h3>Michael Anthony Torres Monge</h3>
+                <p>Nacido en Río Piedras, Puerto Rico, Myke Towers comenzó su carrera publicando sus primeros temas en SoundCloud, ganándose rápidamente el respeto de la escena urbana por su lírica cruda y versatilidad.</p>
+                <p>Con el lanzamiento de álbumes icónicos como <em>Easy Money Baby</em> y éxitos mundiales como "LALA" y "La Curiosidad", consolidó su lugar como uno de los exponentes más importantes del género urbano y el trap latino.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN TRAYECTORIA (LÍNEA DE TIEMPO) -->
+<section id="trayectoria">
+    <h2 class="section-title">Su <span>Trayectoria</span></h2>
+    
+    <div class="timeline">
+        
+        <!-- Hito 1 -->
+        <div class="timeline-item left">
+            <div class="timeline-content">
+                <span class="timeline-date">2013 - 2015</span>
+                <h3>Los inicios en SoundCloud</h3>
+                <p>Comienza a subir sus primeros freestyles y temas de rap underground desde Puerto Rico, llamando la atención de la escena local por su tono de voz y lírica.</p>
+            </div>
+        </div>
+
+        <!-- Hito 2 -->
+        <div class="timeline-item right">
+            <div class="timeline-content">
+                <span class="timeline-date">2016</span>
+                <h3>El Final del Principio</h3>
+                <p>Lanza su primer mixtape oficial, debutando en los primeros puestos de las listas latinas de iTunes y consolidando el movimiento Young Kingz.</p>
+            </div>
+        </div>
+
+        <!-- Hito 3 -->
+        <div class="timeline-item left">
+            <div class="timeline-content">
+                <span class="timeline-date">2019</span>
+                <h3>Explosión de colaboraciones</h3>
+                <p>Domina las listas urbanas con hits masivos junto a grandes figuras como "Si Se Da", "Estamos Arriba" con Bad Bunny y "La Playa".</p>
+            </div>
+        </div>
+
+        <!-- Hito 4 -->
+        <div class="timeline-item right">
+            <div class="timeline-content">
+                <span class="timeline-date">2020</span>
+                <h3>El fenómeno Easy Money Baby</h3>
+                <p>Estrena su primer álbum de estudio oficial, logrando certificación Multi-Platino y una nominación al Latin Grammy gracias a temas como "Diosa".</p>
+            </div>
+        </div>
+
+        <!-- Hito 5 -->
+        <div class="timeline-item left">
+            <div class="timeline-content">
+                <span class="timeline-date">2023</span>
+                <h3>#1 Global con "LALA"</h3>
+                <p>Con el álbum <em>La Vida Es Una</em>, alcanza el puesto #1 en el Top 50 Global de Spotify, convirtiéndose en uno de los temas más escuchados del planeta.</p>
+            </div>
+        </div>
+
+        <!-- Hito 6 -->
+        <div class="timeline-item right">
+            <div class="timeline-content">
+                <span class="timeline-date">2024 - Presente</span>
+                <h3>La Pantera Negra y Giras Mundiales</h3>
+                <p>Llena estadios en América y Europa mientras sigue marcando el ritmo del género urbano con nuevos álbumes y colaboraciones internacionales.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+    <section id="discografia">
+        <h2 class="section-title">Discografía <span>Destacada</span></h2>
+        <div class="albums-grid">
+            
+            <div class="album-card" onclick="abrirAlbum('easyMoney')">
+                <img src="data:image/jpeg;base64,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" alt="Easy Money Baby" class="album-cover">
+                <div class="album-info">
+                    <span class="album-year">2020</span>
+                    <h3>Easy Money Baby</h3>
+                    <p>Incluye éxitos como "Diosa", "Girl" y "Si Se Da".</p>
+                    <a href="https://youtube.com/playlist?list=OLAK5uy_n2qxj4VT2incENizFZxe-WxtKxewgSyOA&si=wasJAiVR4AWMldi7" target="_blank" class="listen-link">Escuchar →</a>
+                </div>
+            </div>
+
+            <div class="album-card" onclick="abrirAlbum('lykeMike')">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR30I2DAK8DsiM-Y7qxB7f6_pbqOaVVfEkVcfwsvrDp6w&s=10" alt="Lyke Mike" class="album-cover">
+                <div class="album-info">
+                    <span class="album-year">2021</span>
+                    <h3>Lyke Mike</h3>
+                    <p>Un regreso a sus raíces del rap y el trap puro con 23 canciones.</p>
+                    <a href="https://youtube.com/playlist?list=PLICSCPefPgxFm9Q6a7veD2MnAErlqEEjM&si=kkANe3nD-9xgNkt2" target="_blank" class="listen-link">Escuchar→</a>
+                </div>
+            </div>
+
+            <div class="album-card" onclick="abrirAlbum('laVidaEsUna')">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQly2D40hBvrnFn9KX-JQuqjZhJkuOt090baZQmUY6QsA&s=10" alt="La Vida Es Una" class="album-cover">
+                <div class="album-info">
+                    <span class="album-year">2023</span>
+                    <h3>La Vida Es Una</h3>
+                    <p>Experimentación sonora con ritmos globales y el hit mundial "LALA".</p>
+                    <a href="https://youtube.com/playlist?list=OLAK5uy_m8XwouRU3ObJ3ZgPpVjvjpleyupsJBfmw&si=HvkzzZh6OBqHkShq" target="_blank" class="listen-link">Escuchar→</a>
+                </div>
+            </div>
+
+            <div class="album-card" onclick="abrirAlbum('laPanteraNegra')">
+                <img src="data:image/jpeg;base64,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" alt="La Pantera Negra" class="album-cover">
+                <div class="album-info">
+                    <span class="album-year">2024</span>
+                    <h3>La Pantera Negra</h3>
+                    <p>Colaboraciones de alto calibre y sonidos urbanos de vanguardia.</p>
+                    <a href="https://youtube.com/playlist?list=PLICSCPefPgxESl8oZkviVVNqmUrPLZi4S&si=-MjUrvgSLRVhZEa_" target="_blank" class="listen-link">Escuchar→</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PIE DE PÁGINA -->
+    <footer id="redes">
+        <div class="socials">
+            <a href="#">Instagram</a>
+            <a href="#">Spotify</a>
+            <a href="#">YouTube</a>
+            <a href="#">TikTok</a>
+        </div>
+        <p>Página Fan Tribute - Proyecto de Desarrollo Web © 2026</p>
+    </footer>
+
+    <!-- VENTANA EMERGENTE (MODAL) -->
+<div id="albumModal" class="modal" onclick="cerrarFondo(event)">
+    <div class="modal-content">
+        <span class="close-btn" onclick="cerrarModal()">&times;</span>
+        <div class="modal-header">
+            <span id="modalYear" class="album-year"></span>
+            <h3 id="modalTitle">Título del Álbum</h3>
+        </div>
+        <ul id="modalTracks" class="tracklist">
+            <!-- Las canciones se cargan acá automáticamente -->
+        </ul>
+    </div>
+</div>
+
+<!-- CÓDIGO JAVASCRIPT -->
+<script>
+    // Base de datos con los tracklists reales
+    const albumes = {
+        easyMoney: {
+            titulo: "Easy Money Baby",
+            anio: "2020 • 18 Canciones",
+            canciones: [
+                "MIB", "Tú", "Parientes", "Dove", "Ronca", "Funeral",
+                "Inocente", "Si Se Da", "Piensan", "La Playa", "Relación Rota",
+                "Girl", "Viral", "Diosa", "Hechizo", "LVDP", "Conocerte", "Una Noche Más"
+            ]
+        },
+        lykeMike: {
+            titulo: "Lyke Mike",
+            anio: "2021 • 23 Canciones",
+            canciones: [
+                "Mírenme Ahora", "Cuando Me Ven", "Burberry (ft. Ñengo Flow)", "Cuenta",
+                "Baja", "Arreglamos", "G63", "Balas", "Pin Pin", "No Fallamos",
+                "Jóvenes Millonarios", "El Tren", "Falsas Promesas", "Gan-Ga (Remix)",
+                "Malas Costumbres", "Hecho", " Baguettes", "Corazón de Piedra",
+                "Sigo Aquí", "Patek", "Nivel", "A Escondidas", "Invicto"
+            ]
+        },
+        laVidaEsUna: {
+            titulo: "La Vida Es Una",
+            anio: "2023 • 23 Canciones",
+            canciones: [
+                "VOODOO", "MI DROGA", "Aguardiente", "ULALA (ft. Daddy Yankee)",
+                "No Salgas", "Conocerte", "Mundo Cruel", "Cama Vacía", "Sábado",
+                "LALA", "Equix", "Flow Cabrón", "Tu Rehén", "Más Allá",
+                "Lo Que Pide", "Bellaquita", "Cenizas", "El Final",
+                "En Alta", "Don & Tego", "Extraño", "Cosas Malas", "La Vida Es Una"
+            ]
+        },
+        laPanteraNegra: {
+            titulo: "La Pantera Negra",
+            anio: "2024 • 20 Canciones",
+            canciones: [
+                "Competencia", "Adivino (ft. Bad Bunny)", "Otra Noche", "Degenere (ft. benny blanco)",
+                "También", "Se Te Nota", "Hasta La Vista", "Frío", "Caché",
+                "El Rey", "Diabla", "Tóxica", "Por Mi", "Soltera",
+                "En El Club", "Sin Ti", "Fuego", "Peligrosa", "Noche Loca", "La Pantera Negra"
+            ]
+        }
+    };
+
+    function abrirAlbum(id) {
+        const data = albumes[id];
+        if (!data) return;
+
+        document.getElementById('modalTitle').innerText = data.titulo;
+        document.getElementById('modalYear').innerText = data.anio;
+
+        const lista = document.getElementById('modalTracks');
+        lista.innerHTML = ''; // Limpia lista anterior
+
+        data.canciones.forEach(cancion => {
+            const li = document.createElement('li');
+            li.innerText = cancion;
+            lista.appendChild(li);
+        });
+
+        document.getElementById('albumModal').style.display = 'flex';
+    }
+
+    function cerrarModal() {
+        document.getElementById('albumModal').style.display = 'none';
+    }
+
+    // Cierra el modal si hacés clic afuera de la caja
+    function cerrarFondo(event) {
+        if (event.target.id === 'albumModal') {
+            cerrarModal();
+        }
+    }
+
+    // Animación al hacer scroll para la línea de tiempo
+const itemsTimeline = document.querySelectorAll('.timeline-item');
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+        }
+    });
+}, { threshold: 0.2 });
+
+itemsTimeline.forEach(item => {
+    observer.observe(item);
+});
+
+</script>
+
+</body>
+</html>
+</body>
+</html>
